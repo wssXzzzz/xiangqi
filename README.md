@@ -27,6 +27,17 @@
 
 - `stop_xiangqi.command`
 
+### Windows 双击启动
+
+直接双击：
+
+- `start_xiangqi.bat`
+
+如果你的机器已经安装 Python 3，脚本会自动尝试使用：
+
+- `py -3`
+- 或 `python`
+
 ### 命令行启动
 
 在项目目录执行：
@@ -98,3 +109,7 @@ http://127.0.0.1:8000
 ```
 
 如果想让同网其他设备一起玩，就把本机局域网 IP 发给对方即可。
+
+## License
+
+本项目默认使用 MIT License，详见 `LICENSE` 文件。
