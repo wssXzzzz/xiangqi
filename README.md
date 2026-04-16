@@ -32,6 +32,7 @@
 直接双击：
 
 - `start_xiangqi.bat`
+- `stop_xiangqi.bat`
 
 如果你的机器已经安装 Python 3，脚本会自动尝试使用：
 
