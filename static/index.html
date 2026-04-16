@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国象棋</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel hero">
+      <p class="eyebrow">LAN Xiangqi</p>
+      <h1>中国象棋</h1>
+      <p class="subtitle">支持账号登录、玩家匹配、电脑对战与悔棋。</p>
+      <div class="meta">
+        <span id="originLabel">加载中...</span>
+        <span id="userBadge">未登录</span>
+        <span id="modeBadge">游客模式</span>
+      </div>
+
+      <div id="authCard" class="surface stack">
+        <div class="segmented">
+          <button id="loginTab" class="segment active" type="button">登录</button>
+          <button id="registerTab" class="segment" type="button">注册</button>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label class="field">
+            <span>账号</span>
+            <input id="usernameInput" type="text" autocomplete="username" maxlength="20" required>
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" maxlength="64" required>
+          </label>
+          <button id="authSubmit" class="primary-button" type="submit">登录</button>
+        </form>
+        <p class="hint">账号支持中文、字母、数字、下划线和中划线；密码最少 4 位。</p>
+      </div>
+
+      <div id="lobbyCard" class="surface stack hidden">
+        <p id="welcomeText" class="hint">欢迎回来。</p>
+        <div class="controls multi">
+          <button id="soloButton" class="primary-button" type="button">与电脑对战</button>
+          <button id="queueButton" class="secondary-button" type="button">玩家匹配</button>
+          <button id="cancelQueueButton" class="secondary-button hidden" type="button">取消匹配</button>
+          <button id="leaveGameButton" class="secondary-button hidden" type="button">返回大厅</button>
+          <button id="logoutButton" class="ghost-button" type="button">退出登录</button>
+        </div>
+      </div>
+
+      <div id="gameCard" class="surface stack hidden">
+        <div class="meta">
+          <span id="gameTypeLabel">模式</span>
+          <span id="sideLabel">执子</span>
+          <span id="opponentLabel">对手</span>
+        </div>
+        <div class="controls multi">
+          <button id="newGameButton" class="primary-button hidden" type="button">重新开局</button>
+          <button id="undoButton" class="secondary-button hidden" type="button">悔棋</button>
+          <button id="acceptUndoButton" class="secondary-button hidden" type="button">同意悔棋</button>
+          <button id="rejectUndoButton" class="ghost-button hidden" type="button">拒绝悔棋</button>
+        </div>
+      </div>
+
+      <p id="statusText" class="status-text">正在加载应用状态...</p>
+    </section>
+
+    <section class="panel board-panel">
+      <div class="board-shell">
+        <div class="board">
+          <svg class="board-grid" viewBox="0 0 8 9" preserveAspectRatio="none" aria-hidden="true">
+            <g class="grid-lines">
+              <line x1="0" y1="0" x2="8" y2="0"></line>
+              <line x1="0" y1="1" x2="8" y2="1"></line>
+              <line x1="0" y1="2" x2="8" y2="2"></line>
+              <line x1="0" y1="3" x2="8" y2="3"></line>
+              <line x1="0" y1="4" x2="8" y2="4"></line>
+              <line x1="0" y1="5" x2="8" y2="5"></line>
+              <line x1="0" y1="6" x2="8" y2="6"></line>
+              <line x1="0" y1="7" x2="8" y2="7"></line>
+              <line x1="0" y1="8" x2="8" y2="8"></line>
+              <line x1="0" y1="9" x2="8" y2="9"></line>
+
+              <line x1="0" y1="0" x2="0" y2="9"></line>
+              <line x1="8" y1="0" x2="8" y2="9"></line>
+
+              <line x1="1" y1="0" x2="1" y2="4"></line>
+              <line x1="2" y1="0" x2="2" y2="4"></line>
+              <line x1="3" y1="0" x2="3" y2="4"></line>
+              <line x1="4" y1="0" x2="4" y2="4"></line>
+              <line x1="5" y1="0" x2="5" y2="4"></line>
+              <line x1="6" y1="0" x2="6" y2="4"></line>
+              <line x1="7" y1="0" x2="7" y2="4"></line>
+
+              <line x1="1" y1="5" x2="1" y2="9"></line>
+              <line x1="2" y1="5" x2="2" y2="9"></line>
+              <line x1="3" y1="5" x2="3" y2="9"></line>
+              <line x1="4" y1="5" x2="4" y2="9"></line>
+              <line x1="5" y1="5" x2="5" y2="9"></line>
+              <line x1="6" y1="5" x2="6" y2="9"></line>
+              <line x1="7" y1="5" x2="7" y2="9"></line>
+
+              <line x1="3" y1="0" x2="5" y2="2"></line>
+              <line x1="5" y1="0" x2="3" y2="2"></line>
+              <line x1="3" y1="7" x2="5" y2="9"></line>
+              <line x1="5" y1="7" x2="3" y2="9"></line>
+            </g>
+            <g class="river-labels">
+              <text class="river-label" x="2" y="4.5">楚 河</text>
+              <text class="river-label" x="6" y="4.5">汉 界</text>
+            </g>
+          </svg>
+          <div id="board" class="board-points" aria-label="中国象棋棋盘"></div>
+          <div id="boardPlaceholder" class="board-placeholder">
+            <div class="board-placeholder-card">
+              <p id="boardPlaceholderText">登录后即可开始下棋。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips">
+        <p>单机模式下，悔棋会自动生效。</p>
+        <p>玩家对战下，悔棋需要等待对手同意。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
